@@ -50,7 +50,7 @@ export const PianoKeyboard = ({ activeNotes }: PianoKeyboardProps) => {
   }, [activeNotes]);
 
   return (
-    <div className="flex justify-center items-center bg-card rounded-lg p-6 border border-border shadow-lg">
+    <div className="flex justify-center items-center p-4">
       <div ref={containerRef} className="piano-container" />
     </div>
   );

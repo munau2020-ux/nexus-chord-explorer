@@ -10,47 +10,33 @@ const Index = () => {
   const analysis = analyzeChord(activeNotes);
 
   return (
-    <div className="min-h-screen bg-background text-foreground p-6">
-      <div className="max-w-7xl mx-auto space-y-6">
-        {/* Header */}
-        <div className="flex items-center justify-between">
-          <div className="flex items-center gap-3">
-            <div className="p-3 bg-primary/10 rounded-lg">
-              <Music2 className="w-8 h-8 text-primary" />
-            </div>
-            <div>
-              <h1 className="text-3xl font-bold">Chordie</h1>
-              <p className="text-muted-foreground">Real-time MIDI chord analyzer</p>
-            </div>
+    <div className="min-h-screen bg-background text-foreground flex flex-col">
+      {/* Header */}
+      <div className="flex items-center justify-between p-6 border-b border-border/50">
+        <div className="flex items-center gap-3">
+          <div className="p-3 bg-primary/10 rounded-lg shadow-[0_0_20px_hsl(var(--primary)/0.3)]">
+            <Music2 className="w-8 h-8 text-primary" />
           </div>
-          <MidiStatus isConnected={isConnected} />
-        </div>
-
-        {/* Main Content */}
-        <div className="grid lg:grid-cols-2 gap-6">
-          {/* Chord Analysis */}
-          <div className="lg:col-span-1">
-            <ChordDisplay analysis={analysis} />
-          </div>
-
-          {/* Piano Keyboard */}
-          <div className="lg:col-span-1">
-            <PianoKeyboard activeNotes={activeNotes} />
+          <div>
+            <h1 className="text-3xl font-bold bg-gradient-to-r from-primary to-accent bg-clip-text text-transparent">
+              Chordie
+            </h1>
+            <p className="text-muted-foreground text-sm">Real-time MIDI chord analyzer</p>
           </div>
         </div>
+        <MidiStatus isConnected={isConnected} />
+      </div>
 
-        {/* Instructions */}
-        {!isConnected && (
-          <div className="p-6 bg-muted/50 border border-border rounded-lg">
-            <h3 className="font-semibold mb-2">Getting Started</h3>
-            <ul className="text-sm text-muted-foreground space-y-1">
-              <li>• Connect your Alesis Q88 or any MIDI keyboard to your computer</li>
-              <li>• Grant MIDI permissions when prompted by your browser</li>
-              <li>• Play notes and watch the real-time chord analysis</li>
-              <li>• See multiple interpretations of your chord voicings</li>
-            </ul>
-          </div>
-        )}
+      {/* Main Content - Chord Analysis */}
+      <div className="flex-1 flex items-center justify-center p-6">
+        <div className="w-full max-w-4xl">
+          <ChordDisplay analysis={analysis} />
+        </div>
+      </div>
+
+      {/* Piano Keyboard - Fixed at Bottom */}
+      <div className="border-t border-border/50 bg-card/50 backdrop-blur-sm">
+        <PianoKeyboard activeNotes={activeNotes} />
       </div>
     </div>
   );
