@@ -13,17 +13,22 @@ export const PianoKeyboard = ({ activeNotes }: PianoKeyboardProps) => {
   useEffect(() => {
     if (!containerRef.current) return;
 
+    // Get container width for responsive piano
+    const containerWidth = containerRef.current.offsetWidth || 1200;
+    const pianoHeight = 140;
+
     // Create NexusUI Piano
     pianoRef.current = new Nexus.Piano(containerRef.current, {
-      size: [800, 160],
+      size: [containerWidth - 40, pianoHeight],
       mode: "button",
       lowNote: 21, // A0
       highNote: 108, // C8
     });
 
-    // Style the piano
-    pianoRef.current.colorize("accent", "#00D9FF");
-    pianoRef.current.colorize("fill", "#1a1e2e");
+    // Style the piano with light theme colors
+    pianoRef.current.colorize("accent", "#4d9fff"); // Light blue for active notes
+    pianoRef.current.colorize("fill", "#ffffff"); // White keys
+    pianoRef.current.colorize("mediumLight", "#000000"); // Black keys
 
     return () => {
       if (pianoRef.current) {
@@ -50,8 +55,8 @@ export const PianoKeyboard = ({ activeNotes }: PianoKeyboardProps) => {
   }, [activeNotes]);
 
   return (
-    <div className="flex justify-center items-center p-4">
-      <div ref={containerRef} className="piano-container" />
+    <div className="flex justify-center items-center py-4 w-full">
+      <div ref={containerRef} className="piano-container w-full px-5" />
     </div>
   );
 };
